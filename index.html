@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f0d0b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f0d0b'/%3E%3Ctext x='32' y='45' font-size='38' text-anchor='middle' fill='%23e08a2e' font-family='sans-serif' font-weight='bold'%3Eg%3C/text%3E%3C/svg%3E">
+<title>guitarra-jota · práctica</title>
+<style>
+:root{
+  --bg:#0f0d0b; --card:#1c1814; --card2:#241e18; --line:#3a2f26;
+  --text:#f6efe6; --muted:#b3a494; --accent:#e08a2e; --accent-d:#b56a16;
+  --ok:#3fb950; --warn:#d6a01a; --bad:#e5534b; --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:radial-gradient(1100px 520px at 50% -220px,#2a1f16,transparent),var(--bg);
+  color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:40px;
+}
+header{
+  position:sticky;top:0;z-index:20;padding:0;
+  background:rgba(15,13,11,.86);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.wrap{max-width:860px;margin:0 auto;width:100%}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px}
+.brand{font-weight:800;letter-spacing:.3px;font-size:1.05rem}
+.brand span{color:var(--accent)}
+.badge{font-size:.8rem;font-weight:700;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.badge.ok{color:var(--ok);border-color:rgba(63,185,80,.4)}
+.badge.warn{color:var(--warn);border-color:rgba(214,160,26,.4)}
+.badge.bad{color:var(--bad);border-color:rgba(229,83,75,.45)}
+.badge.none{color:var(--muted)}
+nav.tabs{position:sticky;top:57px;z-index:19;background:rgba(15,13,11,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:0}
+.nav-inner{display:flex;gap:6px;padding:10px 12px;overflow-x:auto}
+nav.tabs button{
+  flex:0 0 auto;padding:8px 14px;border-radius:999px;border:1px solid var(--line);
+  background:transparent;color:var(--muted);font-size:.85rem;font-weight:700;cursor:pointer;
+}
+nav.tabs button.active{background:var(--accent);border-color:var(--accent);color:#1a1206}
+main{max-width:860px;margin:0 auto;padding:18px 16px}
+section{display:none;animation:fade .18s ease}
+section.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:14px}
+.card h2{margin:0 0 10px;font-size:1rem;letter-spacing:.2px}
+.card h3{margin:14px 0 6px;font-size:.9rem;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+.muted{color:var(--muted)}
+.small{font-size:.82rem}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+.seg button{
+  flex:1 1 60px;min-width:60px;padding:12px 6px;border-radius:12px;border:1px solid var(--line);
+  background:var(--card2);color:var(--text);font-weight:800;font-size:1rem;cursor:pointer;
+}
+.seg button.sel{background:var(--accent);border-color:var(--accent);color:#1a1206}
+.seg button small{display:block;font-weight:600;font-size:.66rem;opacity:.8}
+ul.steps{margin:0;padding-left:20px}
+ul.steps li{margin:4px 0}
+.foco{display:inline-block;margin-top:8px;padding:6px 12px;border-radius:999px;background:rgba(224,138,46,.14);color:var(--accent);font-weight:700;font-size:.8rem;border:1px solid rgba(224,138,46,.3)}
+label{display:block;font-size:.8rem;color:var(--muted);font-weight:700;margin:12px 0 4px}
+input,select,textarea{
+  width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);
+  background:var(--card2);color:var(--text);font-size:.95rem;font-family:inherit;
+}
+textarea{resize:vertical;min-height:52px}
+button.primary{
+  width:100%;margin-top:14px;padding:14px;border-radius:12px;border:0;cursor:pointer;
+  background:linear-gradient(180deg,var(--accent),var(--accent-d));color:#1a1206;font-weight:800;font-size:1rem;
+}
+button.primary:active{transform:translateY(1px)}
+button.ghost{
+  padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card2);
+  color:var(--text);font-weight:700;cursor:pointer;font-size:.88rem;
+}
+button.danger{color:var(--bad);border-color:rgba(229,83,75,.45)}
+.stat{display:flex;gap:14px;flex-wrap:wrap}
+.stat .num{font-size:2.4rem;font-weight:900;line-height:1;color:var(--accent)}
+.stat .lbl{font-size:.78rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.strip{display:flex;gap:5px;margin-top:12px}
+.strip .day{flex:1;aspect-ratio:1;border-radius:6px;background:var(--card2);border:1px solid var(--line);position:relative}
+.strip .day.on{background:var(--accent);border-color:var(--accent)}
+.strip .day.today{outline:2px solid var(--text);outline-offset:1px}
+.list{margin:8px 0 0;padding:0;list-style:none}
+.list li{padding:9px 0;border-top:1px solid var(--line);font-size:.9rem;display:flex;justify-content:space-between;gap:10px}
+.list li:first-child{border-top:0}
+.song{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px;background:var(--card2)}
+.song h3{margin:0;font-size:1.02rem;color:var(--text);text-transform:none;letter-spacing:0}
+.song .artist{font-size:.82rem;color:var(--muted);margin-bottom:8px}
+.kv{font-size:.86rem;margin:6px 0}
+.kv b{color:var(--accent);font-weight:700}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chips button{
+  padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;
+  color:var(--muted);font-size:.78rem;font-weight:700;cursor:pointer;
+}
+.chips button.on{background:var(--accent);border-color:var(--accent);color:#1a1206}
+.chips button.on.prog{background:var(--warn);border-color:var(--warn)}
+.chips button.on.fluid{background:var(--ok);border-color:var(--ok)}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{text-align:left;padding:9px 8px;border-top:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-size:.74rem;text-transform:uppercase;letter-spacing:.5px}
+td b{color:var(--accent)}
+.guide p{margin:8px 0}
+.guide code{background:var(--card2);padding:1px 6px;border-radius:5px;font-size:.85em}
+#toast{
+  position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  background:var(--card);border:1px solid var(--line);color:var(--text);padding:12px 18px;border-radius:12px;
+  font-weight:700;font-size:.88rem;z-index:50;transition:.25s;box-shadow:0 10px 30px rgba(0,0,0,.5);max-width:90vw;text-align:center;
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#toast.err{border-color:rgba(229,83,75,.6);color:#ffb3ae}
+.note{background:rgba(224,138,46,.08);border:1px solid rgba(224,138,46,.25);border-radius:10px;padding:10px 12px;font-size:.82rem;color:var(--muted);margin-top:10px}
+@media(min-width:700px){ main{padding:24px} }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap header-inner">
+    <div class="brand">guitarra<span>-jota</span></div>
+    <div id="streakBadge" class="badge none">Sin sesiones</div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="wrap nav-inner" id="tabs">
+  <button data-tab="hoy" class="active">Hoy</button>
+  <button data-tab="racha">Racha</button>
+  <button data-tab="repertorio">Repertorio</button>
+  <button data-tab="banco">Banco</button>
+  <button data-tab="chequeo">Chequeo</button>
+  <button data-tab="guia">Guía</button>
+  </div>
+</nav>
+
+<main>
+  <!-- HOY -->
+  <section id="tab-hoy" class="active">
+    <div class="card">
+      <h2>¿Cuánto tiempo tenés hoy?</h2>
+      <div class="seg" id="minSeg">
+        <button data-min="5">5<small>min</small></button>
+        <button data-min="15" class="sel">15<small>min</small></button>
+        <button data-min="30">30<small>min</small></button>
+        <button data-min="60">60<small>min</small></button>
+      </div>
+      <h3>Rutina sugerida</h3>
+      <div id="rutinaBox"></div>
+      <form id="logForm">
+        <label for="logSong">¿Qué canción trabajaste? (opcional)</label>
+        <select id="logSong"></select>
+        <label for="logNota">Nota rápida (opcional)</label>
+        <input id="logNota" type="text" placeholder="Ej: pulgar estable, me trabé en el cambio" maxlength="140">
+        <button class="primary" type="submit" id="logBtn">Registrar sesión</button>
+      </form>
+    </div>
+    <div class="card">
+      <h2>Sesiones de hoy</h2>
+      <ul class="list" id="todayList"></ul>
+    </div>
+  </section>
+
+  <!-- RACHA -->
+  <section id="tab-racha">
+    <div class="card">
+      <h2>Racha actual</h2>
+      <div class="stat">
+        <div><div class="num" id="curStreak">0</div><div class="lbl">días seguidos</div></div>
+        <div><div class="num" id="bestStreak">0</div><div class="lbl">récord</div></div>
+        <div><div class="num" id="totalSessions">0</div><div class="lbl">sesiones</div></div>
+      </div>
+      <div class="strip" id="strip"></div>
+      <p class="small muted" style="margin-top:10px" id="lastInfo"></p>
+    </div>
+    <div class="card">
+      <h2>Regla de oro</h2>
+      <p class="small">Nunca dos días seguidos sin tocar. El día flojo hacés la sesión de <b>5 minutos</b> y cuenta igual. La racha no se mide en horas, se mide en no cortar.</p>
+    </div>
+  </section>
+
+  <!-- REPERTORIO -->
+  <section id="tab-repertorio">
+    <div class="card">
+      <h2>Repertorio fijo del mes</h2>
+      <p class="small muted">Cambiá el estado a medida que avanza. Las progresiones son <b>simplificaciones para practicar el patrón</b>: la versión real sale de la búsqueda de cada ficha.</p>
+    </div>
+    <div id="songsBox"></div>
+  </section>
+
+  <!-- BANCO -->
+  <section id="tab-banco">
+    <div class="card">
+      <h2>Banco de sesiones</h2>
+      <table>
+        <thead><tr><th>Tiempo</th><th>Rutina</th></tr></thead>
+        <tbody>
+          <tr><td><b>5 min</b></td><td>2 min cambios de acorde con metrónomo lento + 3 min un compás de arpegio o un tramo de canción. <i>No cortar la racha.</i></td></tr>
+          <tr><td><b>15 min</b></td><td>3 min calentamiento + 7 min un solo foco técnico + 5 min canción.</td></tr>
+          <tr><td><b>30 min</b></td><td>5 min calentamiento + 10 min técnica + 10 min canción + 5 min repaso lento.</td></tr>
+          <tr><td><b>60 min</b></td><td>10 min calentamiento + 15 min técnica + 20 min canción/proyecto + 10 min grabar o improvisar + 5 min repaso.</td></tr>
+        </tbody>
+      </table>
+      <div class="note">Dedos: <b>p</b> = pulgar, <b>i</b> = índice, <b>m</b> = medio, <b>a</b> = anular. Criolla + uñas: atacá con yema y uña, sin tensión.</div>
+    </div>
+  </section>
+
+  <!-- CHEQUEO -->
+  <section id="tab-chequeo">
+    <div class="card">
+      <h2>Chequeo mensual</h2>
+      <p class="small muted">Una vez por mes grabás lo mismo y comparás. Es el único juez objetivo del progreso.</p>
+      <form id="checkForm">
+        <label for="checkFecha">Fecha</label>
+        <input id="checkFecha" type="date">
+        <label for="checkNota">¿Qué notaste vs. el mes pasado?</label>
+        <textarea id="checkNota" placeholder="Ej: el pulgar ya no se me va, cambié de acorde más limpio"></textarea>
+        <button class="primary" type="submit">Guardar chequeo</button>
+      </form>
+    </div>
+    <div class="card">
+      <h2>Historial</h2>
+      <ul class="list" id="checkList"></ul>
+    </div>
+  </section>
+
+  <!-- GUIA -->
+  <section id="tab-guia" class="guide">
+    <div class="card">
+      <h2>Cómo usar la app</h2>
+      <p><b>1. Hoy:</b> elegí cuánto tiempo tenés (5, 15, 30 o 60 min). La app te muestra la rutina y el foco técnico sugerido.</p>
+      <p><b>2. Registrá:</b> tocá "Registrar sesión". Suma la racha y guarda la canción y la nota.</p>
+      <p><b>3. Racha:</b> mirá los últimos 14 días. Si te ponés en rojo, tocá 5 minutos y volvés.</p>
+      <p><b>4. Repertorio:</b> cambiá el estado de cada canción (<code>no empezada</code>, <code>en progreso</code>, <code>fluida</code>) y anotá.</p>
+      <p><b>5. Chequeo:</b> una vez por mes, grabate y anotá qué cambió.</p>
+    </div>
+    <div class="card">
+      <h2>Respaldo y cambio de dispositivo</h2>
+      <p class="small muted">El progreso vive en este navegador. Exportá el JSON para respaldarlo o pasarlo a otro dispositivo. Si limpiás el navegador, reimportá el archivo.</p>
+      <div class="row" style="margin-top:12px">
+        <button class="ghost" id="exportBtn">Exportar progreso</button>
+        <button class="ghost" id="importBtn">Importar progreso</button>
+        <input type="file" id="importFile" accept="application/json,.json" style="display:none">
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button class="ghost danger" id="resetBtn">Borrar todo</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+  const STORAGE_KEY = "guitarra-jota-v1";
+
+  const FOCOS = [
+    "Cambios de acorde limpios con metrónomo",
+    "Cejilla sin tensión",
+    "Arpegios fingerstyle (pulgar estable)",
+    "Patrones de pulgar alterno"
+  ];
+
+  const RUTINAS = {
+    "5": { titulo:"Sesión mínima", pasos:[
+      "2 min de cambios de acorde con metrónomo lento.",
+      "3 min de un compás de arpegio o un tramo de canción."
+    ]},
+    "15": { titulo:"Sesión corta", pasos:[
+      "3 min de calentamiento (acordes abiertos, cambios).",
+      "7 min de un solo foco técnico.",
+      "5 min de canción del repertorio."
+    ]},
+    "30": { titulo:"Sesión media", pasos:[
+      "5 min de calentamiento.",
+      "10 min de técnica.",
+      "10 min de canción del repertorio.",
+      "5 min de repaso lento de lo que salió mal."
+    ]},
+    "60": { titulo:"Sesión completa", pasos:[
+      "10 min de calentamiento.",
+      "15 min de técnica.",
+      "20 min de canción o proyecto.",
+      "10 min de grabar o improvisar.",
+      "5 min de repaso."
+    ]}
+  };
+
+  const DEFAULT_SONGS = [
+    {
+      id:"costumbres", titulo:"Costumbres argentinas", artista:"Los Abuelos de la Nada",
+      estado:"en-progreso",
+      progresion:"G – C – D – Em (simplificación; ajustá al tono que cantes)",
+      patron:"Acompañamiento con dedos: pulgar en la fundamental y índice-medio-anular en las tres primeras cuerdas. Arpegio p-i-m-a lento, después rasgueo suave.",
+      ref:"Buscá: Costumbres argentinas acordes",
+      nota:""
+    },
+    {
+      id:"dust", titulo:"Dust in the Wind", artista:"Kansas",
+      estado:"no-empezada",
+      progresion:"C – G – Am – Em – F – C – Dm – G (simplificación de práctica)",
+      patron:"Travis picking: pulgar alternando graves y dedos en las tres primeras. Patrón p-i-m-a-m-i en corcheas, muy lento al principio.",
+      ref:"Buscá: Dust in the Wind fingerstyle tab",
+      nota:""
+    },
+    {
+      id:"alfonsina", titulo:"Alfonsina y el mar", artista:"Mercedes Sosa",
+      estado:"no-empezada",
+      progresion:"Am – E7 – Am – Dm – E7 (simplificación de práctica)",
+      patron:"Arpegio lento p-i-m-a con el pulgar marcando la fundamental. Priorizá que el bajo suene parejo y las cuerdas agudas, suaves.",
+      ref:"Buscá: Alfonsina y el mar acordes",
+      nota:""
+    },
+    {
+      id:"blackbird", titulo:"Blackbird", artista:"The Beatles",
+      estado:"no-empezada",
+      progresion:"G – C – G – C (simplificación; la versión real mueve el bajo)",
+      patron:"Travis picking con pulgar alterno y dedos en las primeras cuerdas. Patrón aproximado p-i-m-p-a-m; separá pulgar y dedos antes de juntar.",
+      ref:"Buscá: Blackbird fingerstyle tab",
+      nota:""
+    }
+  ];
+
+  function uid(){
+    return "s" + Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+  }
+  function localISO(d){
+    d = d || new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth()+1).padStart(2,"0");
+    const day = String(d.getDate()).padStart(2,"0");
+    return y + "-" + m + "-" + day;
+  }
+  function addDays(iso, n){
+    const p = iso.split("-").map(Number);
+    const dt = new Date(p[0], p[1]-1, p[2]);
+    dt.setDate(dt.getDate() + n);
+    return localISO(dt);
+  }
+  function fmtDate(iso){
+    const p = iso.split("-").map(Number);
+    const dt = new Date(p[0], p[1]-1, p[2]);
+    return dt.toLocaleDateString("es-AR", {day:"2-digit", month:"2-digit", year:"numeric"});
+  }
+
+  function defaultState(){
+    return {
+      version: 1,
+      songs: JSON.parse(JSON.stringify(DEFAULT_SONGS)),
+      sessions: [],
+      checkups: [],
+      config: { creado: localISO() }
+    };
+  }
+  function normalize(data){
+    const base = defaultState();
+    if(!data || typeof data !== "object") return base;
+    return {
+      version: 1,
+      songs: Array.isArray(data.songs) && data.songs.length ? data.songs : base.songs,
+      sessions: Array.isArray(data.sessions) ? data.sessions : [],
+      checkups: Array.isArray(data.checkups) ? data.checkups : [],
+      config: data.config && typeof data.config === "object" ? data.config : base.config
+    };
+  }
+
+  let state;
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    state = raw ? normalize(JSON.parse(raw)) : defaultState();
+  } catch(e){ state = defaultState(); }
+
+  let selectedMin = 15;
+
+  function save(){
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+    catch(e){ toast("No se pudo guardar en este navegador", true); }
+  }
+
+  function toast(msg, isErr){
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.className = "show" + (isErr ? " err" : "");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function(){ t.className = ""; }, 2600);
+  }
+
+  // ---- métricas ----
+  function dateSet(){
+    return new Set(state.sessions.map(function(s){ return s.fecha; }));
+  }
+  function currentStreak(){
+    const set = dateSet();
+    const today = localISO();
+    let start;
+    if(set.has(today)) start = today;
+    else if(set.has(addDays(today,-1))) start = addDays(today,-1);
+    else return 0;
+    let count = 0, cur = start;
+    while(set.has(cur)){ count++; cur = addDays(cur,-1); }
+    return count;
+  }
+  function longestStreak(){
+    const dates = Array.from(dateSet()).sort();
+    let best = 0, cur = 0, prev = null;
+    dates.forEach(function(d){
+      if(prev && addDays(prev,1) === d) cur++; else cur = 1;
+      if(cur > best) best = cur;
+      prev = d;
+    });
+    return best;
+  }
+  function lastDate(){
+    if(!state.sessions.length) return null;
+    return state.sessions.map(function(s){ return s.fecha; }).sort().pop();
+  }
+  function daysSince(iso){
+    if(!iso) return null;
+    const p = iso.split("-").map(Number);
+    const last = new Date(p[0], p[1]-1, p[2]);
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    return Math.round((today - last) / 86400000);
+  }
+
+  // ---- render ----
+  function renderBadge(){
+    const el = document.getElementById("streakBadge");
+    const n = currentStreak();
+    const since = daysSince(lastDate());
+    let cls = "badge ", txt;
+    if(!state.sessions.length){ cls += "none"; txt = "Sin sesiones"; }
+    else if(since === 0){ cls += "ok"; txt = "Racha: " + n + " día" + (n===1?"":"s"); }
+    else if(since === 1){ cls += "warn"; txt = "Racha: " + n + " día" + (n===1?"":"s"); }
+    else { cls += "bad"; txt = "Hace " + since + " días"; }
+    el.className = cls;
+    el.textContent = txt;
+  }
+
+  function renderRoutine(){
+    const r = RUTINAS[String(selectedMin)];
+    const foco = FOCOS[state.sessions.length % FOCOS.length];
+    const html =
+      '<div class="small muted" style="margin-bottom:6px">' + r.titulo + " · " + selectedMin + " minutos</div>" +
+      '<ul class="steps">' + r.pasos.map(function(p){ return "<li>" + p + "</li>"; }).join("") + "</ul>" +
+      '<span class="foco">Foco de hoy: ' + foco + "</span>";
+    document.getElementById("rutinaBox").innerHTML = html;
+    document.getElementById("logBtn").textContent = "Registrar sesión de " + selectedMin + " min";
+  }
+
+  function renderSongSelect(){
+    const sel = document.getElementById("logSong");
+    const cur = sel.value;
+    sel.innerHTML = '<option value="">— sin canción —</option>' +
+      state.songs.map(function(s){ return '<option value="' + s.id + '">' + escapeHtml(s.titulo) + "</option>"; }).join("");
+    if(cur) sel.value = cur;
+  }
+
+  function renderToday(){
+    const today = localISO();
+    const list = state.sessions.filter(function(s){ return s.fecha === today; }).reverse();
+    const el = document.getElementById("todayList");
+    if(!list.length){ el.innerHTML = '<li class="muted small">Todavía no registraste nada hoy.</li>'; return; }
+    el.innerHTML = list.map(function(s){
+      const song = state.songs.find(function(x){ return x.id === s.cancionId; });
+      const parts = [s.minutos + " min"];
+      if(song) parts.push(escapeHtml(song.titulo));
+      if(s.nota) parts.push("“" + escapeHtml(s.nota) + "”");
+      return "<li><span>" + parts.join(" · ") + "</span></li>";
+    }).join("");
+  }
+
+  function renderRacha(){
+    document.getElementById("curStreak").textContent = currentStreak();
+    document.getElementById("bestStreak").textContent = longestStreak();
+    document.getElementById("totalSessions").textContent = state.sessions.length;
+
+    const set = dateSet();
+    const today = localISO();
+    const days = [];
+    for(let i=13;i>=0;i--) days.push(addDays(today,-i));
+    document.getElementById("strip").innerHTML = days.map(function(d){
+      let cls = "day";
+      if(set.has(d)) cls += " on";
+      if(d === today) cls += " today";
+      return '<div class="' + cls + '" title="' + d + '"></div>';
+    }).join("");
+
+    const last = lastDate();
+    const info = document.getElementById("lastInfo");
+    if(!last){ info.textContent = "Sin sesiones todavía. Empezá con 5 minutos."; }
+    else {
+      const since = daysSince(last);
+      let msg = "Última sesión: " + fmtDate(last) + ".";
+      if(since === 0) msg += " Ya tocaste hoy.";
+      else if(since === 1) msg += " Ayer tocaste. Hoy sumá 5 min para no cortar.";
+      else msg += " Pasaron " + since + " días. Retomá con 5 minutos.";
+      info.textContent = msg;
+    }
+  }
+
+  function estadoLabel(e){
+    if(e === "fluida") return "fluida";
+    if(e === "en-progreso") return "en progreso";
+    return "no empezada";
+  }
+  function estadoClass(e){
+    if(e === "fluida") return "fluid";
+    if(e === "en-progreso") return "prog";
+    return "";
+  }
+
+  function renderSongs(){
+    const box = document.getElementById("songsBox");
+    box.innerHTML = state.songs.map(function(s){
+      const estados = ["no-empezada","en-progreso","fluida"].map(function(e){
+        const on = s.estado === e ? " on " + estadoClass(e) : "";
+        return '<button class="' + on.trim() + '" data-song="' + s.id + '" data-estado="' + e + '">' + estadoLabel(e) + "</button>";
+      }).join("");
+      return '<div class="song">' +
+        "<h3>" + escapeHtml(s.titulo) + "</h3>" +
+        '<div class="artist">' + escapeHtml(s.artista) + "</div>" +
+        '<div class="kv"><b>Progresión:</b> ' + escapeHtml(s.progresion) + "</div>" +
+        '<div class="kv"><b>Patrón:</b> ' + escapeHtml(s.patron) + "</div>" +
+        '<div class="kv small muted">' + escapeHtml(s.ref) + "</div>" +
+        '<div class="chips">' + estados + "</div>" +
+        '<label>Nota</label><input data-song-nota="' + s.id + '" value="' + escapeAttr(s.nota) + '" placeholder="Qué te cuesta / qué salió" maxlength="200">' +
+      "</div>";
+    }).join("");
+  }
+
+  function renderChequeo(){
+    document.getElementById("checkFecha").value = localISO();
+    const list = state.checkups.slice().sort(function(a,b){ return a.fecha < b.fecha ? 1 : -1; });
+    const el = document.getElementById("checkList");
+    if(!list.length){ el.innerHTML = '<li class="muted small">Todavía no hay chequeos.</li>'; return; }
+    el.innerHTML = list.map(function(c){
+      return "<li><span>" + fmtDate(c.fecha) + " — " + escapeHtml(c.nota || "(sin nota)") + "</span></li>";
+    }).join("");
+  }
+
+  function renderAll(){
+    renderBadge();
+    renderRoutine();
+    renderSongSelect();
+    renderToday();
+    renderRacha();
+    renderSongs();
+    renderChequeo();
+  }
+
+  function escapeHtml(s){
+    return String(s == null ? "" : s)
+      .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+      .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+  }
+  function escapeAttr(s){ return escapeHtml(s).replace(/\n/g," "); }
+
+  // ---- eventos ----
+  document.getElementById("tabs").addEventListener("click", function(e){
+    const btn = e.target.closest("button[data-tab]");
+    if(!btn) return;
+    document.querySelectorAll("#tabs button").forEach(function(b){ b.classList.toggle("active", b === btn); });
+    document.querySelectorAll("main section").forEach(function(sec){
+      sec.classList.toggle("active", sec.id === "tab-" + btn.dataset.tab);
+    });
+    window.scrollTo({top:0, behavior:"smooth"});
+  });
+
+  document.getElementById("minSeg").addEventListener("click", function(e){
+    const btn = e.target.closest("button[data-min]");
+    if(!btn) return;
+    selectedMin = parseInt(btn.dataset.min, 10);
+    document.querySelectorAll("#minSeg button").forEach(function(b){ b.classList.toggle("sel", b === btn); });
+    renderRoutine();
+  });
+
+  document.getElementById("logForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    const cancionId = document.getElementById("logSong").value || null;
+    const nota = document.getElementById("logNota").value.trim();
+    state.sessions.push({
+      id: uid(),
+      fecha: localISO(),
+      minutos: selectedMin,
+      rutina: String(selectedMin),
+      cancionId: cancionId,
+      nota: nota
+    });
+    save();
+    document.getElementById("logNota").value = "";
+    renderAll();
+    toast("Sesión de " + selectedMin + " min registrada");
+  });
+
+  document.getElementById("songsBox").addEventListener("click", function(e){
+    const btn = e.target.closest("button[data-song]");
+    if(!btn) return;
+    const song = state.songs.find(function(s){ return s.id === btn.dataset.song; });
+    if(!song) return;
+    song.estado = btn.dataset.estado;
+    save();
+    renderSongs();
+    toast("Estado actualizado");
+  });
+
+  document.getElementById("songsBox").addEventListener("change", function(e){
+    const input = e.target.closest("input[data-song-nota]");
+    if(!input) return;
+    const song = state.songs.find(function(s){ return s.id === input.dataset.songNota; });
+    if(!song) return;
+    song.nota = input.value.trim();
+    save();
+    toast("Nota guardada");
+  });
+
+  document.getElementById("checkForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    const fecha = document.getElementById("checkFecha").value || localISO();
+    const nota = document.getElementById("checkNota").value.trim();
+    if(!nota){ toast("Escribí qué notaste", true); return; }
+    state.checkups.push({ fecha: fecha, nota: nota });
+    save();
+    document.getElementById("checkNota").value = "";
+    renderChequeo();
+    toast("Chequeo guardado");
+  });
+
+  document.getElementById("exportBtn").addEventListener("click", function(){
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type:"application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "progreso-guitarra-" + localISO() + ".json";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+    toast("Progreso exportado");
+  });
+
+  document.getElementById("importBtn").addEventListener("click", function(){
+    document.getElementById("importFile").click();
+  });
+
+  document.getElementById("importFile").addEventListener("change", function(e){
+    const file = e.target.files && e.target.files[0];
+    if(!file) return;
+    const reader = new FileReader();
+    reader.onload = function(){
+      try {
+        const data = JSON.parse(reader.result);
+        if(!data || !Array.isArray(data.songs) || !Array.isArray(data.sessions)){
+          throw new Error("formato inválido");
+        }
+        state = normalize(data);
+        save();
+        renderAll();
+        toast("Progreso importado");
+      } catch(err){
+        toast("No se pudo importar: " + err.message, true);
+      }
+      e.target.value = "";
+    };
+    reader.readAsText(file);
+  });
+
+  document.getElementById("resetBtn").addEventListener("click", function(){
+    if(!confirm("¿Borrar todo el progreso? Esto no se puede deshacer.")) return;
+    if(!confirm("¿Seguro? Exportá antes si querés conservarlo.")) return;
+    state = defaultState();
+    save();
+    renderAll();
+    toast("Progreso borrado");
+  });
+
+  renderAll();
+})();
+</script>
+</body>
+</html>

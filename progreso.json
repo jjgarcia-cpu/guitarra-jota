@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "songs": [
+    {
+      "id": "costumbres",
+      "titulo": "Costumbres argentinas",
+      "artista": "Los Abuelos de la Nada",
+      "estado": "en-progreso",
+      "progresion": "G – C – D – Em (simplificación; ajustá al tono que cantes)",
+      "patron": "Acompañamiento con dedos: pulgar en la fundamental y índice-medio-anular en las tres primeras cuerdas. Arpegio p-i-m-a lento, después rasgueo suave.",
+      "ref": "Buscá: Costumbres argentinas acordes",
+      "nota": ""
+    },
+    {
+      "id": "dust",
+      "titulo": "Dust in the Wind",
+      "artista": "Kansas",
+      "estado": "no-empezada",
+      "progresion": "C – G – Am – Em – F – C – Dm – G (simplificación de práctica)",
+      "patron": "Travis picking: pulgar alternando graves y dedos en las tres primeras. Patrón p-i-m-a-m-i en corcheas, muy lento al principio.",
+      "ref": "Buscá: Dust in the Wind fingerstyle tab",
+      "nota": ""
+    },
+    {
+      "id": "alfonsina",
+      "titulo": "Alfonsina y el mar",
+      "artista": "Mercedes Sosa",
+      "estado": "no-empezada",
+      "progresion": "Am – E7 – Am – Dm – E7 (simplificación de práctica)",
+      "patron": "Arpegio lento p-i-m-a con el pulgar marcando la fundamental. Priorizá que el bajo suene parejo y las cuerdas agudas, suaves.",
+      "ref": "Buscá: Alfonsina y el mar acordes",
+      "nota": ""
+    },
+    {
+      "id": "blackbird",
+      "titulo": "Blackbird",
+      "artista": "The Beatles",
+      "estado": "no-empezada",
+      "progresion": "G – C – G – C (simplificación; la versión real mueve el bajo)",
+      "patron": "Travis picking con pulgar alterno y dedos en las primeras cuerdas. Patrón aproximado p-i-m-p-a-m; separá pulgar y dedos antes de juntar.",
+      "ref": "Buscá: Blackbird fingerstyle tab",
+      "nota": ""
+    }
+  ],
+  "sessions": [],
+  "checkups": [],
+  "config": {
+    "creado": "2026-12-02"
+  }
+}
